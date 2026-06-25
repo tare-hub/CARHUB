@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CARHUB - Rental & Sales Platform</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="master.css">
+</head>
+
+<body>
+
+<!-- Loader -->
+
+<div class="loader">
+<div class="spinner"></div>
+</div>
+
+<!-- Header -->
+
+<header>
+
+<div class="logo">
+<i class="fa-solid fa-car-side"></i>
+CARHUB
+</div>
+
+<nav id="mainNav">
+<ul>
+<li><a href="#home" class="nav-link">Home</a></li>
+<li><a href="#cars" class="nav-link">Cars</a></li>
+<li><a href="#compare" class="nav-link">Compare</a></li>
+<li><a href="#contact" class="nav-link">Contact</a></li>
+</ul>
+</nav>
+
+<div class="header-buttons">
+<button class="login-btn">Login</button>
+<button class="register-btn">Register</button>
+<button class="hamburger" id="hamburger">
+  <span></span><span></span><span></span>
+</button>
+</div>
+
+</header>
+
+<!-- Hero -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>
+Find Your Dream Car
+</h1>
+
+<p>
+Buy or Rent Luxury Cars Instantly
+</p>
+
+<div class="search-box">
+
+<input
+id="searchInput"
+type="text"
+placeholder="Search Car">
+
+<select>
+<option>Brand</option>
+<option>BMW</option>
+<option>Audi</option>
+<option>Mercedes</option>
+<option>Tesla</option>
+</select>
+
+<select>
+<option>Price</option>
+<option>$10k-$20k</option>
+<option>$20k-$50k</option>
+<option>$50k+</option>
+</select>
+
+<button>
+Search
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Statistics -->
+
+<section class="stats">
+
+<div class="stat">
+<h2 data-target="1200">0</h2>
+<p>Cars</p>
+</div>
+
+<div class="stat">
+<h2 data-target="600">0</h2>
+<p>Rentals</p>
+</div>
+
+<div class="stat">
+<h2 data-target="98">0</h2>
+<p>% Satisfaction</p>
+</div>
+
+<div class="stat">
+<h2 data-target="50">0</h2>
+<p>Locations</p>
+</div>
+
+</section>
+
+<!-- Featured Cars -->
+
+<section class="cars" id="cars">
+
+<h2 class="section-title">
+Featured Cars
+</h2>
+
+<!-- Category Filters -->
+<div class="car-filters">
+<button class="cf active" data-f="all">All</button>
+<button class="cf" data-f="luxury">Luxury</button>
+<button class="cf" data-f="sport">Sport</button>
+<button class="cf" data-f="suv">SUV</button>
+<button class="cf" data-f="electric">Electric</button>
+<button class="cf" data-f="classic">Classic</button>
+<button class="cf" data-f="sedan">Sedan</button>
+</div>
+
+<div class="car-grid" id="carGrid">
+<!-- Cards injected by JS -->
+</div>
+
+</section>
+
+<!-- Comparison -->
+
+<section class="comparison" id="compare">
+
+<h2>Compare Cars</h2>
+<p class="compare-sub">Pick any two cars to see a side-by-side breakdown</p>
+
+<div class="compare-box">
+  <select id="c1"><option value="">Select Car 1</option></select>
+  <span class="vs-badge">VS</span>
+  <select id="c2"><option value="">Select Car 2</option></select>
+  <button id="compareBtn">Compare</button>
+</div>
+
+<div id="compareResult"></div>
+
+</section>
+
+<!-- Newsletter -->
+
+<section class="newsletter" id="contact">
+
+<h2>
+Get Latest Car Deals
+</h2>
+
+<input type="email"
+placeholder="Email Address">
+
+<button>
+Subscribe
+</button>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+<div>
+© 2026 CARHUB
+</div>
+
+<div class="social">
+
+<i class="fab fa-facebook"></i>
+
+<i class="fab fa-instagram"></i>
+
+<i class="fab fa-x-twitter"></i>
+
+<i class="fab fa-youtube"></i>
+
+</div>
+
+</footer>
+
+<script src="master.js"></script>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="this.closest('.modal').classList.remove('show')">✕</button>
+    <h3>Welcome Back</h3>
+    <p>Sign in to your CARHUB account</p>
+    <input type="email" placeholder="Email address">
+    <input type="password" placeholder="Password">
+    <button class="modal-submit">Sign In</button>
+    <p class="modal-switch">No account? <a href="#" onclick="document.getElementById('registerModal').classList.add('show');this.closest('.modal').classList.remove('show');return false">Register</a></p>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal" id="registerModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="this.closest('.modal').classList.remove('show')">✕</button>
+    <h3>Create Account</h3>
+    <p>Join CARHUB today</p>
+    <input type="text" placeholder="Full name">
+    <input type="email" placeholder="Email address">
+    <input type="password" placeholder="Password">
+    <button class="modal-submit">Create Account</button>
+    <p class="modal-switch">Already a member? <a href="#" onclick="document.getElementById('loginModal').classList.add('show');this.closest('.modal').classList.remove('show');return false">Sign In</a></p>
+  </div>
+</div>
+
+</body>
+</html>
